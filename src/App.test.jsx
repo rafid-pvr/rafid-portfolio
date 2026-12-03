@@ -36,7 +36,7 @@ test('chat answers about education', () => {
 test('pull cord switches between dark and light mode', () => {
   render(<App skipIntro />);
   const before = document.documentElement.dataset.theme;
-  fireEvent.click(screen.getByRole('button', { name: /switch to (light|dark) mode/i }));
+  fireEvent.click(screen.getByRole('switch', { name: /switch to (light|dark) mode/i }));
   expect(document.documentElement.dataset.theme).not.toBe(before);
   expect(['light', 'dark']).toContain(document.documentElement.dataset.theme);
 });

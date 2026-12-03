@@ -54,7 +54,6 @@
   --lamp: rgba(255, 246, 225, 0.95);
   color-scheme: light;
 }
-body { transition: background-color 0.6s var(--ease), color 0.6s var(--ease); }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
@@ -315,12 +314,13 @@ body::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-i
 .hero-grid { align-items: end; }
 
 /* Pull-cord theme switch */
-.cord { position: fixed; top: 0; right: clamp(14px, 3vw, 40px); z-index: 25; display: flex; flex-direction: column; align-items: center; cursor: grab; touch-action: none; filter: drop-shadow(3px 5px 4px rgba(0, 0, 0, 0.22)); }
-.cord:active { cursor: grabbing; }
-.cord-rope { width: 4px; height: clamp(170px, 30vh, 290px); border-radius: 2px; background: repeating-linear-gradient(-55deg, #e9dcc0 0 2px, #b9a57e 2px 3.5px, #d8c7a2 3.5px 5px); box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.12); }
-.cord-handle { position: relative; width: 26px; height: 38px; margin-top: 8px; border: 0; padding: 0; border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%; background: radial-gradient(ellipse at 32% 28%, rgba(255, 230, 200, 0.55), transparent 28%), repeating-linear-gradient(92deg, rgba(0, 0, 0, 0.1) 0 1px, transparent 1px 4px), radial-gradient(ellipse at 45% 40%, #9a5b33, #6b3a1e 60%, #3f210f); box-shadow: inset -3px -4px 8px rgba(0, 0, 0, 0.35); }
-.cord-handle::before { content: ''; position: absolute; left: 50%; top: -9px; width: 10px; height: 10px; transform: translateX(-50%); border-radius: 2px 2px 3px 3px; background: repeating-linear-gradient(180deg, #e8c36a 0 2px, #a37c2c 2px 3px); }
-.cord-tip { position: absolute; right: 30px; bottom: 6px; padding: 4px 10px; border-radius: 999px; background: var(--glass); white-space: nowrap; color: var(--muted); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-.cord:hover .cord-tip, .cord:focus-within .cord-tip { opacity: 1; }
-@media (max-width: 760px) { .cord-rope { height: 110px; } .cord { right: 70px; } }
-@media (max-width: 1320px) and (min-width: 761px) { .nav-inner { padding-right: 34px; } .cord { right: 14px; } }
+.cord { position: fixed; top: 0; right: clamp(0px, 2vw, 24px); z-index: 25; pointer-events: none; view-transition-name: cord; }
+.cord canvas { display: block; }
+.cord-hit { position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border: 0; border-radius: 50%; background: transparent; pointer-events: auto; touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent; }
+.cord.dragging .cord-hit, .cord-hit:active { cursor: grabbing; }
+.cord-hit:focus-visible { outline: 2px solid var(--gold); outline-offset: -8px; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+::view-transition-old(cord) { display: none; }
+::view-transition-new(cord) { animation: none; }
+@media (max-width: 760px) { .cord { right: 52px; } }
+@media (max-width: 1320px) and (min-width: 761px) { .nav-inner { padding-right: 40px; } .cord { right: 0; } }
