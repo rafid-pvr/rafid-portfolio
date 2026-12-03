@@ -32,3 +32,11 @@ test('chat answers about education', () => {
   fireEvent.submit(input.closest('form'));
   expect(screen.getAllByText(/BBA/).length).toBeGreaterThan(1);
 });
+
+test('pull cord switches between dark and light mode', () => {
+  render(<App skipIntro />);
+  const before = document.documentElement.dataset.theme;
+  fireEvent.click(screen.getByRole('button', { name: /switch to (light|dark) mode/i }));
+  expect(document.documentElement.dataset.theme).not.toBe(before);
+  expect(['light', 'dark']).toContain(document.documentElement.dataset.theme);
+});

@@ -8,19 +8,19 @@ function Knot() {
     const { x, y } = state.pointer;
     ref.current.rotation.x += dt * 0.12 + (y * 0.4 - ref.current.rotation.x) * 0.02;
     ref.current.rotation.y += dt * 0.18 + (x * 0.6 - ref.current.rotation.y) * 0.02;
-    wire.current.rotation.copy(ref.current.rotation);
+    wire.current.rotation.set(-ref.current.rotation.x, -ref.current.rotation.y * 1.4, 0);
     ref.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.12;
     wire.current.position.y = ref.current.position.y;
   });
   return (
-    <group position={[1.9, 0, 0]}>
+    <group position={[2.1, 0.55, -1]}>
       <mesh ref={ref}>
-        <torusKnotGeometry args={[1, 0.3, 220, 32]} />
-        <meshStandardMaterial color="#2F5D4C" metalness={0.75} roughness={0.25} />
+        <icosahedronGeometry args={[1.9, 1]} />
+        <meshBasicMaterial color="#C9A45C" wireframe transparent opacity={0.28} />
       </mesh>
-      <mesh ref={wire} scale={1.12}>
-        <torusKnotGeometry args={[1, 0.3, 90, 12]} />
-        <meshBasicMaterial color="#C9A45C" wireframe transparent opacity={0.18} />
+      <mesh ref={wire} scale={0.62}>
+        <icosahedronGeometry args={[1.9, 0]} />
+        <meshBasicMaterial color="#3f7a64" wireframe transparent opacity={0.45} />
       </mesh>
     </group>
   );

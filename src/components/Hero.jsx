@@ -25,8 +25,8 @@ export default function Hero({ entered, onHire }) {
   }, [reduce]);
 
   const mx = useMotionValue(0), my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), { stiffness: 120, damping: 14 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-12, 12]), { stiffness: 120, damping: 14 });
+  const px = useSpring(useTransform(mx, [-0.5, 0.5], [-14, 14]), { stiffness: 80, damping: 18 });
+  const py = useSpring(useTransform(my, [-0.5, 0.5], [-8, 8]), { stiffness: 80, damping: 18 });
   const move = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
     mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5);
@@ -63,14 +63,8 @@ export default function Hero({ entered, onHire }) {
             <a className="btn btn-ghost" href="#projects">See my work <span aria-hidden="true">↓</span></a>
           </motion.div>
         </div>
-        <motion.div className="portrait-wrap" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.1, delay: 0.3 }}>
-          <motion.div className="portrait" style={reduce || mobile ? undefined : { rotateX: rx, rotateY: ry }}>
-            <img src={person.portrait} alt={`Portrait of ${person.name}`} />
-            <div className="portrait-shine" aria-hidden="true" />
-            <span className="float-tag tag-a mono">Tally · Excel</span>
-            <span className="float-tag tag-b mono">✦ AI + Web</span>
-            <span className="float-tag tag-c mono">{person.location}</span>
-          </motion.div>
+        <motion.div className="cutout-wrap" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.3, ease: [0.2, 0.7, 0.2, 1] }}>
+          <motion.img className="cutout" src={person.cutout} alt={`${person.name} in a suit`} style={reduce || mobile ? undefined : { x: px, y: py }} />
         </motion.div>
       </div>
       <div className="container stats">

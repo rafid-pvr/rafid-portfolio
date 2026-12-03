@@ -14,6 +14,7 @@ const content = {
     location: 'Abu Dhabi, UAE',
     available: 'Open to opportunities',
     portrait: `${base}assets/rafid-portrait.jpeg`,
+    cutout: `${base}assets/rafid-cutout.webp`, // black & white photo with no background (hero)
     photo2: `${base}assets/rafid-warm.jpeg`,
     intro:
       'BBA graduate with 2 years of experience in accounting, sales, purchasing and day-to-day operations in the UAE foodstuff trade — who also designs and builds websites and works with AI every day.',
