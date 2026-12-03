@@ -8,6 +8,12 @@ export default function EnterGate({ onEnter }) {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
+    if (pct < 100) return;
+    const t = setTimeout(() => { setLeaving(true); setTimeout(onEnter, reduce ? 0 : 650); }, reduce ? 0 : 350);
+    return () => clearTimeout(t);
+  }, [pct, reduce, onEnter]);
+
+  useEffect(() => {
     if (reduce) return;
     let raf; const start = performance.now();
     const tick = (t) => {
@@ -19,19 +25,14 @@ export default function EnterGate({ onEnter }) {
     return () => cancelAnimationFrame(raf);
   }, [reduce]);
 
-  const enter = () => { setLeaving(true); setTimeout(onEnter, reduce ? 0 : 650); };
-  const ready = pct >= 100;
 
   return (
     <motion.div className="gate" animate={leaving ? { clipPath: 'inset(0 0 100% 0)' } : { clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 0.65, ease: [0.7, 0, 0.3, 1] }}>
       <div className="gate-card">
         <span className="gate-mark">{content.person.initials}</span>
-        <p className="mono gate-label">Loading portfolio</p>
+        <p className="mono gate-label">{pct < 100 ? 'Loading portfolio' : 'Welcome'}</p>
         <div className="gate-count" aria-live="polite">{String(pct).padStart(3, '0')}<small>%</small></div>
         <div className="gate-bar"><span style={{ width: `${pct}%` }} /></div>
-        <button className="btn btn-gold gate-btn" onClick={enter} disabled={!ready} autoFocus>
-          {ready ? 'Click to enter' : 'Preparing…'} <span aria-hidden="true">→</span>
-        </button>
         <p className="mono gate-foot">{content.person.name} · {content.person.location}</p>
       </div>
     </motion.div>

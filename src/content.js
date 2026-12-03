@@ -33,42 +33,49 @@ const content = {
   skills: [
     {
       title: 'Accounting & Tally',
+      color: '#1e3556', // door colour
       tag: 'Finance',
       text: 'Accounting data entry in Tally, invoice checking, billing, purchase records and daily cash and bank transactions.',
       items: ['Tally Prime', 'Invoicing & billing', 'Cash & bank', 'Purchase records'],
     },
     {
       title: 'Sales, Purchasing & Operations',
+      color: '#4b2533', // door colour
       tag: 'Business',
       text: 'B2B sales of foodstuff, frozen and disposable products to supermarkets, hotels, restaurants and groceries — plus purchasing, supplier negotiation and running daily operations.',
       items: ['B2B sales', 'Supplier negotiation', 'Purchase orders', 'Team of 11'],
     },
     {
       title: 'Web Design & Development',
+      color: '#2f5d4c', // door colour
       tag: 'Web',
       text: 'Designing and launching real websites — from a company product catalogue to my own studio, nottica.in — and publishing them with GitHub and Vercel.',
       items: ['HTML & CSS', 'JavaScript', 'React', 'GitHub & Vercel'],
     },
     {
       title: 'AI Tools',
+      color: '#3a3d63', // door colour
       tag: 'AI',
       text: 'Using AI every day to build websites, write, plan and automate — and exploring how AI can improve accounting and business work.',
       items: ['ChatGPT', 'Claude', 'AI automation', 'Prompting'],
     },
     {
       title: 'Canva & Video Editing',
+      color: '#a24d27', // door colour
       tag: 'Creative',
       text: 'Creating invitations, social posts and promo videos with Canva Pro and video templates in Premiere Pro and After Effects.',
       items: ['Canva Pro', 'Premiere Pro', 'After Effects', 'Design templates'],
     },
     {
       title: 'Social Media Marketing',
+      color: '#6f7f62', // door colour
       tag: 'Marketing',
       text: 'Growing a brand on Instagram with reels and planning Meta ad campaigns for nottica.in.',
       items: ['Instagram reels', 'Meta ads', 'Content planning', 'Branding'],
     },
     {
       title: 'Microsoft Excel',
+      color: '#3f4449', // door colour
       tag: 'Tools',
       text: 'Working knowledge of Excel for records, price comparison and day-to-day reports.',
       items: ['Records', 'Price comparison', 'Reports'],

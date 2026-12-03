@@ -5,19 +5,26 @@ import useIsMobile from '../useIsMobile';
 
 function Door({ skill, n }) {
   const [open, setOpen] = useState(false);
+  const hover = (v) => (e) => e.pointerType === 'mouse' && setOpen(v);
   return (
-    <div className={`door ${open ? 'open' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(true)} onPointerLeave={(e) => e.pointerType === 'mouse' && setOpen(false)}>
-      <div className="door-room">
-        <span className="mono door-tag">{skill.tag}</span>
-        <p>{skill.text}</p>
-        <ul>{skill.items.map((it) => <li key={it}>{it}</li>)}</ul>
+    <div className={`door ${open ? 'open' : ''}`} style={{ '--door': skill.color }} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
+      <span className="door-lamp" aria-hidden="true" />
+      <div className="door-frame">
+        <div className="door-room">
+          <span className="mono door-tag">{String(n + 1).padStart(2, '0')} · {skill.tag}</span>
+          <h3>{skill.title}</h3>
+          <p>{skill.text}</p>
+          <ul>{skill.items.map((it) => <li key={it}>{it}</li>)}</ul>
+        </div>
+        <button className="door-panel" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="door-inset" aria-hidden="true" />
+          <span className="door-plate">{skill.title}</span>
+          <span className="door-knob" aria-hidden="true" />
+          <span className="door-key" aria-hidden="true" />
+          <span className="door-shade" aria-hidden="true" />
+        </button>
       </div>
-      <button className="door-panel" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span className="mono door-no">{String(n + 1).padStart(2, '0')}</span>
-        <span className="door-title">{skill.title}</span>
-        <span className="door-knob" aria-hidden="true" />
-        <span className="mono door-hint">{open ? 'Close' : 'Open'} ↗</span>
-      </button>
+      <span className="door-step mono" aria-hidden="true">{open ? 'Close' : 'Open'} the door</span>
     </div>
   );
 }
@@ -42,7 +49,7 @@ export default function DoorWall() {
       <div className={pinned ? 'doors-sticky' : 'doors-static'}>
         <div className="container doors-head">
           <p className="mono eyebrow">01 — Skills</p>
-          <h2>My work, <em>one door</em> per skill.</h2>
+          <h2>Every skill has <em>its own door.</em></h2>
           <p className="muted">{pinned ? 'Scroll along the wall · hover or click a door' : 'Swipe along the wall · tap a door to open it'}</p>
         </div>
         <motion.div className="doors-track" ref={track} style={pinned ? { x } : undefined}>
