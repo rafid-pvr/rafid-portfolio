@@ -1,9 +1,18 @@
-# Mohammed Rafid P — Portfolio
+# Mohammed Rafid P — Portfolio (v2, React)
 
-This is a self-contained static portfolio. Open `index.html` in a browser to view it; no installation or build step is required.
+Live: https://rafid-pvr.github.io/rafid-portfolio/
 
-## Before publishing
+## Change the words
+All text (skills, story, projects, contact) is in **`src/content.js`**. Edit the words between the quotes, save, commit and push with GitHub Desktop. GitHub rebuilds and publishes the site in about 2 minutes (see the **Actions** tab).
 
-- Add education details in the Education section of `index.html` when available.
+## Add a project
+In `src/content.js`, copy one `{ ... }` block inside `projects` and change it.
 
-The site uses the supplied professional portrait and includes the provided résumé, LinkedIn profile and GitHub profile. The built-in “Ask Rafid’s AI” assistant is a fact-bounded frontend assistant. Its optional API endpoint is intentionally empty; connect any real AI service through a secure server-side endpoint and never place an API key in this site.
+## Photos and résumé
+Files live in `public/assets/`. Replace a file with the same name to update it.
+
+## One-time setup
+GitHub repo → Settings → Pages → Source: **GitHub Actions**.
+
+## For developers
+`npm install`, `npm run dev`, `npm test`, `npm run build`. Stack: Vite, React, three.js (@react-three/fiber), Framer Motion.
