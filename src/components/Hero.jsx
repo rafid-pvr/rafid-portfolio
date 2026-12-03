@@ -17,6 +17,7 @@ export default function Hero({ entered, onHire }) {
   const reduce = useReducedMotion();
   const mobile = useIsMobile();
   const [webgl] = useState(hasWebGL);
+  const [lit, setLit] = useState(false);
   const [i, setI] = useState(0);
   useEffect(() => {
     if (reduce) return;
@@ -64,7 +65,20 @@ export default function Hero({ entered, onHire }) {
           </motion.div>
         </div>
         <motion.div className="cutout-wrap" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.1, delay: 0.3, ease: [0.2, 0.7, 0.2, 1] }}>
-          <motion.img className="cutout" src={person.cutout} alt={`${person.name} in a suit`} style={reduce || mobile ? undefined : { x: px, y: py }} />
+          <motion.div
+            className={`cutout-stack ${lit ? 'lit' : ''}`}
+            style={reduce || mobile ? undefined : { x: px, y: py }}
+            onPointerMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
+              e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
+              if (!lit) setLit(true);
+            }}
+            onPointerLeave={() => setLit(false)}
+          >
+            <img className="cutout" src={person.cutout} alt={`${person.name} in a suit`} />
+            <img className="cutout cutout-color" src={person.cutoutColor} alt="" aria-hidden="true" />
+          </motion.div>
         </motion.div>
       </div>
       <div className="container stats">
